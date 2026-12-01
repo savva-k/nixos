@@ -10,6 +10,7 @@
     curl
     htop
     wget
+    fuzzel # launcher, fuzzy finder
   ];
 
   programs.home-manager.enable = true;
