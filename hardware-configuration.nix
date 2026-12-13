@@ -5,24 +5,31 @@
 
 {
   imports =
-    [ (modulesPath + "/profiles/qemu-guest.nix")
+    [ (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "ahci" "xhci_pci" "virtio_pci" "sr_mod" "virtio_blk" ];
+  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "thunderbolt" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" =
-    { device = "/dev/mapper/luks-ae20b551-99b2-4eb1-b143-f395f3e43d65";
+    { device = "/dev/mapper/luks-6a3256e6-c26b-4fb3-92ea-831f284354f2";
       fsType = "ext4";
     };
 
-  boot.initrd.luks.devices."luks-ae20b551-99b2-4eb1-b143-f395f3e43d65".device = "/dev/disk/by-uuid/ae20b551-99b2-4eb1-b143-f395f3e43d65";
+  boot.initrd.luks.devices."luks-6a3256e6-c26b-4fb3-92ea-831f284354f2".device = "/dev/disk/by-uuid/6a3256e6-c26b-4fb3-92ea-831f284354f2";
+
+  fileSystems."/boot" =
+    { device = "/dev/disk/by-uuid/691F-1A4A";
+      fsType = "vfat";
+      options = [ "fmask=0077" "dmask=0077" ];
+    };
 
   swapDevices =
-    [ { device = "/dev/mapper/luks-161d873d-696e-4735-9581-d805749ed8a3"; }
+    [ { device = "/dev/mapper/luks-463e5f7b-f06b-4356-beda-4f6faea6b2a4"; }
     ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

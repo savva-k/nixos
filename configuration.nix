@@ -16,21 +16,11 @@
       ./modules/nas.nix
     ];
 
-  # Use the GRUB 2 boot loader.
-  boot.loader.grub.enable = true;
-  boot.loader.grub.device = "/dev/vda";
-  boot.loader.grub.useOSProber = true;
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
 
-  boot.initrd.luks.devices."luks-161d873d-696e-4735-9581-d805749ed8a3".device = "/dev/disk/by-uuid/161d873d-696e-4735-9581-d805749ed8a3";
-  # Setup keyfile
-  boot.initrd.secrets = {
-    "/boot/crypto_keyfile.bin" = null;
-  };
-
-  boot.loader.grub.enableCryptodisk = true;
-
-  boot.initrd.luks.devices."luks-ae20b551-99b2-4eb1-b143-f395f3e43d65".keyFile = "/boot/crypto_keyfile.bin";
-  boot.initrd.luks.devices."luks-161d873d-696e-4735-9581-d805749ed8a3".keyFile = "/boot/crypto_keyfile.bin";
+  boot.initrd.luks.devices."luks-463e5f7b-f06b-4356-beda-4f6faea6b2a4".device = "/dev/disk/by-uuid/463e5f7b-f06b-4356-beda-4f6faea6b2a4";
   networking.hostName = "nixos"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
