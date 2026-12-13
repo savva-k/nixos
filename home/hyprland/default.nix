@@ -18,6 +18,11 @@
         autoLoad = false; # loaded from hyprland.lua
       };
 
+      cursor = {
+        content = ./cursor.lua;
+        autoLoad = false;
+      };
+
       input = {
         content = ./input.lua;
         autoLoad = false;
@@ -40,4 +45,3 @@
     };
   };
 }
-

@@ -14,6 +14,16 @@
   home.username = "user";
   home.homeDirectory = "/home/user";
 
+  # Bibata cursor
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Ice";
+    size = 24;
+  };
+
   # Set once, keep stable across upgrades
   home.stateVersion = "26.11";
 
