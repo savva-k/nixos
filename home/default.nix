@@ -8,6 +8,7 @@
     ./programs/fuzzel.nix
     ./programs/shell.nix
     ./programs/zed.nix
+    ./programs/keepassxc.nix
   ];
 
   home.username = "user";
