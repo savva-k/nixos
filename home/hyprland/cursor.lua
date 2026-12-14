@@ -1,0 +1,5 @@
+hl.on("hyprland.start", function()
+    hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 24")
+    hl.env("XCURSOR_THEME", "Bibata-Modern-Ice")
+    hl.env("XCURSOR_SIZE", "24")
+end)
