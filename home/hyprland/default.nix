@@ -3,7 +3,9 @@
 {
   imports = [
     ./waybar
+    ./hyprlock.nix
   ];
+
   wayland.windowManager.hyprland = {
     enable = true;
     package = null;

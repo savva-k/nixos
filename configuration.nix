@@ -56,6 +56,8 @@
 
   # Hyprland
   programs.hyprland.enable = true;
+  # Allow hyprlock to authenticate using your Linux password
+  security.pam.services.hyprlock = {};
 
   # Enable CUPS to print documents.
   services.printing.enable = true;

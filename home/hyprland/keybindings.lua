@@ -1,5 +1,13 @@
 local mod = "SUPER"
 
+-- Lock
+hl.bind(mod .. " + L", function()
+    hl.dispatch(hl.dsp.exec_cmd("hyprlock"))
+    hl.timer(function()
+        hl.dispatch(hl.dsp.dpms({ action = "disable" }))
+    end, {timeout = 1000, type = "oneshot"})
+end)
+
 -- Applications
 hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd("ghostty"))
 hl.bind(mod .. " + D", hl.dsp.exec_cmd("fuzzel"))
