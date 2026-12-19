@@ -15,6 +15,7 @@
       ./hardware-configuration.nix
       ./modules/nas.nix
       ./modules/openvpn.nix
+      ./modules/common-workspace.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -80,11 +81,24 @@
   programs.zsh.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users."user" = {
-    isNormalUser = true;
-    description = "User";
-    shell = pkgs.zsh;
-    extraGroups = [ "networkmanager" "wheel" ];
+  users = {
+    groups = {
+      developers = {};
+    };
+    users = {
+      user = {
+        isNormalUser = true;
+        description = "User";
+        shell = pkgs.zsh;
+        extraGroups = [ "networkmanager" "wheel" "developers" ];
+      };
+      ai = {
+        isNormalUser = true;
+        description = "Ai";
+        shell = pkgs.zsh;
+        extraGroups = [ "developers" ];
+      };
+    };
   };
 
   # Install firefox.

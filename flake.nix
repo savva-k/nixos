@@ -22,7 +22,10 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
 
-          home-manager.users.user = import ./home;
+          home-manager.users = {
+            user = import ./home/user;
+            ai = import ./home/ai;
+          };
         }
       ];
     };

@@ -2,11 +2,12 @@
 
 {
   imports = [
+    ../common/programs/zsh.nix
     ./hyprland
     ./programs/git.nix
     ./programs/ghostty.nix
     ./programs/fuzzel.nix
-    ./programs/shell.nix
+    ./programs/zsh.nix
     ./programs/zed.nix
     ./programs/keepassxc.nix
   ];
